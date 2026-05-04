@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NEXUS — AI Business Operating System</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEXUS AI Business Operating System - Intelligent automation for lead generation, nurturing, and conversion">
+  <meta name="theme-color" content="#070809">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <style>
+    /* Critical loading styles */
+    body {
+      margin: 0;
+      background: #070809;
+      color: #F0F4F8;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #070809;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: #00D4FF;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      animation: pulse 2s infinite;
+    }
+
+    .loading-bar {
+      width: 200px;
+      height: 2px;
+      background: #1E2128;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00D4FF, #8B5CF6);
+      border-radius: 1px;
+      animation: loadingBar 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes loadingBar {
+      0% { width: 0%; transform: translateX(0); }
+      50% { width: 60%; }
+      100% { width: 100%; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-logo">NEXUS</div>
+    <div class="loading-bar">
+      <div class="loading-bar-fill"></div>
+    </div>
+  </div>
+
+  <app-root></app-root>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const screen = document.getElementById('loading-screen');
+        if (screen) screen.classList.add('hidden');
+      }, 500);
+    });
+  </script>
+</body>
+</html>
